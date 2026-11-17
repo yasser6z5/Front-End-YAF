@@ -25,8 +25,8 @@ import javafx.scene.control.TextField;
  * @author Godsfavor
  */
 public class FXMLControllerSignUP implements Initializable {
-    
    
+    
     @FXML 
     private TextField firstNameField;
     @FXML 
@@ -105,7 +105,7 @@ public class FXMLControllerSignUP implements Initializable {
             
             UserRESTClient client = new UserRESTClient();
             client.create_XML(user);
-        
+    
         showAlert("User registered successfully!", AlertType.INFORMATION);
             clearFields();
         }catch (WebApplicationException e) {      
@@ -127,7 +127,7 @@ public class FXMLControllerSignUP implements Initializable {
     @FXML
     void goToSignIn(ActionEvent event)
     {
-      
+     
     }
 //
     private void showAlert(String error, AlertType alertType) {
