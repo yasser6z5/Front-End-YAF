@@ -25,8 +25,8 @@ public class ApplicationFrontEndYAF extends Application {
     public void start(Stage stage) throws Exception {
     //cargar sign in
         //FIXME: spell view name correctly RESOLVED
-        Parent root = FXMLLoader.load(getClass().getResource("view/SignIn.fxml"));  
-       
+       /* Parent root = FXMLLoader.load(getClass().getResource("view/SignIn.fxml"));  */
+       Parent root = FXMLLoader.load(getClass().getResource("view/Menu.FXML"));
       Scene scene = new Scene(root);
         
         stage.setScene(scene);
