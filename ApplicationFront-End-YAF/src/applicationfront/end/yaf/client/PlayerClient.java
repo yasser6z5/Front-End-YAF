@@ -4,12 +4,13 @@
  */
 package applicationfront.end.yaf.client;
 
-import applicationfront.end.yaf.view.Players;
+import applicationfront.end.yaf.model.Players;
 import jakarta.ws.rs.ClientErrorException;
 import jakarta.ws.rs.ProcessingException;
 import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.GenericType;
 
 
 /**
@@ -85,7 +86,7 @@ public class PlayerClient {
         webTarget.request(jakarta.ws.rs.core.MediaType.APPLICATION_JSON).post(jakarta.ws.rs.client.Entity.entity(requestEntity, jakarta.ws.rs.core.MediaType.APPLICATION_JSON));
     }
 
-    public <T> T findAll_XML(Class<T> responseType) throws WebApplicationException, ProcessingException {
+    public <T> T findAll_XML(GenericType<T> responseType) throws WebApplicationException, ProcessingException {
         WebTarget resource = webTarget;
         return resource.request(jakarta.ws.rs.core.MediaType.APPLICATION_XML).get(responseType);
     }

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane minHeight="768.0" minWidth="1366.0" prefHeight="768.0" prefWidth="1366.0" style="-fx-background-color: #e8f5e9;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CRUDController.ConvocatoriaController">
+    <top>
+        <VBox spacing="10.0">
+            <fx:include fx:id="hBoxMenu" source="Menu.fxml" />
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <padding><Insets left="24.0" right="24.0" top="5.0" /></padding>
+                <Label fx:id="lblTituloPartido" text="Match Lineup" textFill="#1b5e20">
+                    <font><Font name="System Bold" size="22.0" /></font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <TextField fx:id="txtBuscarConvocado" prefWidth="320.0" promptText="Search called-up player..." />
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="15.0">
+            <padding><Insets bottom="15.0" left="24.0" right="24.0" top="15.0" /></padding>
+            <TitledPane animated="false" collapsible="false" text="Add Player to Match Lineup">
+                <GridPane hgap="24.0" style="-fx-background-color: #f1f8e9;" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="480.0" />
+                        <ColumnConstraints prefWidth="260.0" />
+                    </columnConstraints>
+                    <Label text="Player *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label text="Match Role" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <ComboBox fx:id="cbJugador" prefWidth="480.0" promptText="Select player..." GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <CheckBox fx:id="chkTitular" selected="true" text="Starting XI (is_starter)" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <HBox alignment="CENTER_RIGHT" spacing="10.0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                        <Label fx:id="lblMensajeError" textFill="#d32f2f" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnLimpiar" onAction="#handleClearForm" text="Clear" />
+                        <Button fx:id="btnGuardar" defaultButton="true" onAction="#handleAddMatchPlayer" style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;" text="Call Up Player" />
+                    </HBox>
+                </GridPane>
+            </TitledPane>
+            <TableView fx:id="tvMatchPlayers" editable="true" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colDorsal" editable="false" prefWidth="120.0" text="Jersey" />
+                    <TableColumn fx:id="colPlayerName" editable="false" prefWidth="390.0" text="Player" />
+                    <TableColumn fx:id="colPosition" editable="false" prefWidth="250.0" text="Position" />
+                    <TableColumn fx:id="colTeamName" editable="false" prefWidth="330.0" text="Team" />
+                    <TableColumn fx:id="colStarter" prefWidth="220.0" text="Starter / Substitute" />
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <padding><Insets bottom="15.0" left="24.0" right="24.0" top="5.0" /></padding>
+            <Label text="Double-click Starter/Substitute to change role | Right-click to remove" textFill="#2e7d32" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnVolverPartidos" onAction="#handleBackToMatches" text="Back to Matches" />
+            <Button fx:id="btnRefrescar" onAction="#handleRefresh" text="Refresh" />
+            <Button fx:id="btnInforme" onAction="#handleGenerateReport" style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;" text="Lineup Report (PDF)" />
+            <Button fx:id="btnEliminar" onAction="#handleDeleteMatchPlayer" style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-font-weight: bold;" text="Remove from Match" />
+        </HBox>
+    </bottom>
+</BorderPane>
